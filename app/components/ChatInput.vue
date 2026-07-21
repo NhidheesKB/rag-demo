@@ -24,26 +24,6 @@
 
           <div class="flex items-center gap-2">
 
-            <button
-              class="rounded-xl p-2 text-zinc-400 transition hover:bg-zinc-800 hover:text-white">
-
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor">
-
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828L18 9.828a4 4 0 10-5.656-5.656L4.757 11.757a6 6 0 108.486 8.486L20 13"/>
-
-              </svg>
-
-            </button>
-
             <div
               class="hidden md:flex items-center gap-2 rounded-full border border-zinc-700 px-3 py-1 text-xs text-zinc-400">
 
