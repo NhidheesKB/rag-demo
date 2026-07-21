@@ -5,8 +5,8 @@ export default defineNuxtConfig({
   hub: {
     blob: {
       driver: 'vercel-blob',
-      token: process.env.BLOB_READ_WRITE_TOKEN
-
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+      access:'private'
     }
   },
   csurf: {

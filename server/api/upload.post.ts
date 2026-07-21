@@ -1,21 +1,23 @@
-import { blob } from 'hub:blob'
+import FileService from "#server/service/file-service";
 
-export default eventHandler(async (event) => {
-  const asset=await blob.handleUpload(event, {
-    formKey: 'files',
-    multiple: true,
-    ensure: {
-      maxSize: "1024KB",
-      types: ['application/pdf', 'text/plain', "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"],
-    },
-    put: {
-      addRandomSuffix: true,
-      prefix: 'file',
-      access:'private'
-       
-    },
+const fileService = new FileService();
+export default defineEventHandler(async (event) => {
+  const form = await readMultipartFormData(event);
+  const types = [
+    "application/pdf",
+    "text/plain",
+    "application/msword",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  ];
     
-  })
-  console.log("assets",asset)
-  return asset
-})
+  const file = form?.find((item) => item.name === "files");
+  if (!file || !file.data || !file.type || !types.includes(file?.type)) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: "No file uploaded or Unsupported File Type",
+    });
+  }
+  const { user } = await getUserSession(event);
+
+  return await fileService.storeFile(file, user);
+});

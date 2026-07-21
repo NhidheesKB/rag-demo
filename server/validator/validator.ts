@@ -11,3 +11,6 @@ export const loginValidator = z.object({
   password: z.string(),
 });
 
+export const paramsSchema = z.object({
+  id: z.coerce.number().int().positive(),
+});
