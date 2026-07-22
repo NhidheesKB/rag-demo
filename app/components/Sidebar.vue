@@ -194,26 +194,37 @@
 </template>
 
 <script setup lang="ts">
+import type { BlobObject } from '@nuxthub/core/blob';
+
 const fileInput = ref<HTMLInputElement>();
 const uploading = ref(false);
 const selectedFile = ref<File>();
 const { clear } = useUserSession();
-
+const{$csrfFetch}=useNuxtApp()
 const upload = useUpload("/api/upload");
 
 const { data, refresh, pending, error } = await useFetch("/api/get-files");
 
+async function statProcess(data: any){
+  return await $csrfFetch("/api/process-file",{
+    method:"POST",
+    body:{
+      id:data.id
+    }
+  })
+
+}
 async function onFileSelect(event: Event) {
   const input = event.target as HTMLInputElement;
   if (!input.files?.length) return;
   selectedFile.value = input.files[0];
   uploading.value = true;
   const data = await upload(input);
-  console.log("data", data);
   uploading.value = false;
   selectedFile.value = undefined;
   input.value = "";
   await refresh();
+  await statProcess(data)
 }
 
 function formatBytes(bytes?: number) {
