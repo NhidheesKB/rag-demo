@@ -14,3 +14,7 @@ export const loginValidator = z.object({
 export const paramsSchema = z.object({
   id: z.coerce.number().int().positive(),
 });
+
+export const chatValidator=z.object({
+  
+})

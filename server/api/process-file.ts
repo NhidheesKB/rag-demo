@@ -1,6 +1,5 @@
 import { paramsSchema } from "#server/validator/validator";
-import { Workflow } from "@mastra/core/workflows";
-import { mastra } from "../mastra";
+import { mastra } from "#server/mastra";
 
 export default defineEventHandler(async (event) => {
   const { id } = await readValidatedBody(event, paramsSchema.parse);

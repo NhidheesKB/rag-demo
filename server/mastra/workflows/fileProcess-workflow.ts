@@ -154,43 +154,47 @@ const embeddingStep = createStep({
 });
 const storeVectorStep = createStep({
   id: "store-vector",
+  description: "Store embeddings into pgvector",
   inputSchema: embeddingSchema,
   outputSchema: z.object({
     success: z.boolean(),
     file_id: z.number(),
   }),
+
   execute: async ({ inputData }) => {
-    const values = inputData.chunks.map(
-      (chunk) => Prisma.sql`
-(
-    ${inputData.file_id},
-    1,
-    ${chunk.index},
-    ${chunk.text},
-    ${JSON.stringify(chunk.embedding)}::vector,
-    '{}'::jsonb,
-    NOW(),
-    NOW()
-)
-`,
+    const values = Prisma.join(
+      inputData.chunks.map(chunk => Prisma.sql`
+      (
+        ${inputData.file_id},
+        1,
+        ${chunk.index},
+        ${chunk.text},
+        ${JSON.stringify(chunk.embedding)}::vector,
+        ${JSON.stringify({
+          page: 1,
+          chunkIndex: chunk.index,
+        })}::jsonb,
+        NOW(),
+        NOW()
+      )
+    `)
     );
-    await prisma.$executeRaw(
-      Prisma.sql`
-        INSERT INTO document_chunks
-        (
-            file_id,
-            page,
-            "chunkIndex",
-            content,
-            embedding,
-            metadata,
-            created_at,
-            updated_at
-        )
-        VALUES
-        ${Prisma.join(values)}
-    `,
-    );
+
+    await prisma.$executeRaw`
+      INSERT INTO document_chunks
+      (
+        file_id,
+        page,
+        "chunkIndex",
+        content,
+        embedding,
+        metadata,
+        created_at,
+        updated_at
+      )
+      VALUES ${values}
+    `;
+
     return {
       success: true,
       file_id: inputData.file_id,
