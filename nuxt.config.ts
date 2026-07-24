@@ -18,7 +18,7 @@ export default defineNuxtConfig({
         "@mastra/rag",
         "@mastra/memory",
         "@mastra/pg",
-        // "zod-from-json-schema-v3",
+        "zod-from-json-schema-v3",
         "zod-from-json-schema",
         "ai",
 
@@ -43,7 +43,7 @@ export default defineNuxtConfig({
         "@mastra/pg",
 
         "ai",
-        // "zod-from-json-schema-v3",
+        "zod-from-json-schema-v3",
         "zod-from-json-schema",
         "@ai-sdk/provider",
         "@ai-sdk/provider-utils",
