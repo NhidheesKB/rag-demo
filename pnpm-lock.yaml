@@ -17,14 +17,17 @@ importers:
       '@ai-sdk/groq':
         specifier: ^4.0.13
         version: 4.0.13(zod@4.4.3)
+      '@ai-sdk/provider-utils-v5':
+        specifier: npm:@ai-sdk/provider-utils@5.0.12
+        version: '@ai-sdk/provider-utils@5.0.12(zod@4.4.3)'
       '@ai-sdk/vue':
         specifier: ^4.0.31
         version: 4.0.37(vue@3.5.40(typescript@5.9.3))(zod@4.4.3)
       '@mastra/ai-sdk':
-        specifier: ^1.6.2
+        specifier: ^1.6.0
         version: 1.6.3(@mastra/core@1.52.1(ai@7.0.37(zod@4.4.3))(express@5.2.1)(zod@4.4.3))(zod@4.4.3)
       '@mastra/core':
-        specifier: ^1.51.0
+        specifier: ^1.50.0
         version: 1.52.1(ai@7.0.37(zod@4.4.3))(express@5.2.1)(zod@4.4.3)
       '@mastra/libsql':
         specifier: ^1.16.0
@@ -36,7 +39,7 @@ importers:
         specifier: ^1.17.0
         version: 1.17.0(@mastra/core@1.52.1(ai@7.0.37(zod@4.4.3))(express@5.2.1)(zod@4.4.3))
       '@mastra/rag':
-        specifier: ^2.4.1
+        specifier: ^2.4.0
         version: 2.4.2(@mastra/core@1.52.1(ai@7.0.37(zod@4.4.3))(express@5.2.1)(zod@4.4.3))(zod@4.4.3)
       '@prisma/adapter-pg':
         specifier: ^7.8.0
@@ -57,7 +60,7 @@ importers:
         specifier: ^1.12.0
         version: 1.12.0
       mastra:
-        specifier: ^1.19.0
+        specifier: ^1.18.0
         version: 1.20.1(@hono/node-server@1.19.15(hono@4.12.32))(@mastra/core@1.52.1(ai@7.0.37(zod@4.4.3))(express@5.2.1)(zod@4.4.3))(typescript@5.9.3)(zod@4.4.3)
       nuxt:
         specifier: ^4.5.0
@@ -2077,8 +2080,8 @@ packages:
     resolution: {integrity: sha512-r00laGW6Pv778RoR6M2NxX91ycSj+PBwVo+fOb9Bif+F0IyUKt25zrvBzfEzQpeAzbqOgPZyQibEWDdDFApd+A==}
     engines: {node: '>= 20'}
 
-  '@vitejs/devtools-kit@0.4.6':
-    resolution: {integrity: sha512-JGAmxfsF/6oNBuHc+qgN2xEqYiQKro09VwlXPwwKE6A0wpEGkSIqE1G9TTgIi+dacsST1cV5scoCHlhChQmu9g==}
+  '@vitejs/devtools-kit@0.4.7':
+    resolution: {integrity: sha512-Wc69T1dQAq/hOlBIa2Pdiw2RZy6GsC/M6z0EhpeO1vYQqIhx+UMGeuCTyrQI7ShQQKaIdVDAdKVkx8tPnKGGpg==}
     peerDependencies:
       vite: '*'
 
@@ -7875,7 +7878,7 @@ snapshots:
 
   '@unhead/bundler@3.2.3(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(esbuild@0.28.1)(lightningcss@1.33.0)(rolldown@1.2.0)(rollup@4.62.2)(srvx@0.11.22)(typescript@5.9.3)(unhead@3.2.3(esbuild@0.28.1)(rolldown@1.2.0)(rollup@4.62.2)(vite@8.1.5(@types/node@26.1.1)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(yaml@2.9.0)))(vite@8.1.5(@types/node@26.1.1)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(yaml@2.9.0))':
     dependencies:
-      '@vitejs/devtools-kit': 0.4.6(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(srvx@0.11.22)(typescript@5.9.3)(vite@8.1.5(@types/node@26.1.1)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(yaml@2.9.0))
+      '@vitejs/devtools-kit': 0.4.7(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(srvx@0.11.22)(typescript@5.9.3)(vite@8.1.5(@types/node@26.1.1)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(yaml@2.9.0))
       magic-string: 1.1.0
       oxc-parser: 0.140.0
       oxc-walker: 1.0.0(esbuild@0.28.1)(oxc-parser@0.140.0)(rolldown@1.2.0)(rollup@4.62.2)(vite@8.1.5(@types/node@26.1.1)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(yaml@2.9.0))
@@ -7973,7 +7976,7 @@ snapshots:
       '@vercel/cli-exec': 1.0.0
       jose: 5.10.0
 
-  '@vitejs/devtools-kit@0.4.6(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(srvx@0.11.22)(typescript@5.9.3)(vite@8.1.5(@types/node@26.1.1)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(yaml@2.9.0))':
+  '@vitejs/devtools-kit@0.4.7(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(srvx@0.11.22)(typescript@5.9.3)(vite@8.1.5(@types/node@26.1.1)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(yaml@2.9.0))':
     dependencies:
       '@devframes/hub': 0.7.13(devframe@0.7.13(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(srvx@0.11.22)(typescript@5.9.3))
       '@devframes/json-render': 0.7.13(@devframes/hub@0.7.13(devframe@0.7.13(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(srvx@0.11.22)(typescript@5.9.3)))(devframe@0.7.13(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(srvx@0.11.22)(typescript@5.9.3))

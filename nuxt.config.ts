@@ -9,34 +9,50 @@ export default defineNuxtConfig({
 
   vite: {
     plugins: [tailwindcss()],
-    // ssr: {
-    //   noExternal: [
-    //     "@mastra/core",
-    //     "@mastra/ai-sdk",
-    //     "@mastra/rag",
-    //     "mastra",
-    //     "ai",
-    //     "@ai-sdk/provider",
-    //     "@ai-sdk/provider-utils",
-    //   ],
-    // },
+
+    ssr: {
+      noExternal: [
+        "mastra",
+        "@mastra/core",
+        "@mastra/ai-sdk",
+        "@mastra/rag",
+        "@mastra/memory",
+        "@mastra/pg",
+
+        "ai",
+
+        "@ai-sdk/provider",
+        "@ai-sdk/provider-utils",
+        "@ai-sdk/provider-utils-v5",
+        "@ai-sdk/google",
+        "@ai-sdk/groq",
+      ],
+    },
   },
 
-  // nitro: {
-  //   externals: {
-  //     inline: [
-  //       "@mastra/core",
-  //       "@mastra/ai-sdk",
-  //       "@mastra/rag",
-  //       "mastra",
-  //       "ai",
-  //       "@ai-sdk/provider",
-  //       "@ai-sdk/provider-utils",
-  //       "@ai-sdk/google",
-  //       "@ai-sdk/groq",
-  //     ],
-  //   },
-  // },
+  nitro: {
+    experimental:{
+      nodeModulesInBundles: false 
+    }
+    externals: {
+      inline: [
+        "mastra",
+        "@mastra/core",
+        "@mastra/ai-sdk",
+        "@mastra/rag",
+        "@mastra/memory",
+        "@mastra/pg",
+
+        "ai",
+
+        "@ai-sdk/provider",
+        "@ai-sdk/provider-utils",
+        "@ai-sdk/provider-utils-v5",
+        "@ai-sdk/google",
+        "@ai-sdk/groq",
+      ],
+    },
+  },
 
   hub: {
     blob: {
