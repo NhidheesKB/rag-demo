@@ -33,7 +33,7 @@ export default defineNuxtConfig({
   nitro: {
     experimental:{
       nodeModulesInBundles: false 
-    }
+    },
     externals: {
       inline: [
         "mastra",
