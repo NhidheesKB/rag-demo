@@ -25,6 +25,9 @@ export default defineNuxtConfig({
   routeRules: {
     "/api/upload/**": {
       csurf: false
+    },
+    "/api/chat":{
+      csurf:false
     }
   }
 });

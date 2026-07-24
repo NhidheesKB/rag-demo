@@ -16,5 +16,5 @@ export const paramsSchema = z.object({
 });
 
 export const chatValidator=z.object({
-  
+  message:z.string()
 })

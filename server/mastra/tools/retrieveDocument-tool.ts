@@ -17,7 +17,7 @@ const retrieveDocuments = createTool({
   description:
     "Search the authenticated user's uploaded documents using semantic vector similarity search. Use this tool whenever the user asks questions about their uploaded documents or requests information contained within them.",
   inputSchema: z.object({
-    userId: z.number(),
+    // userId: z.number(),
     question: z.string(),
   }),
 
@@ -25,7 +25,12 @@ const retrieveDocuments = createTool({
     context: z.string(),
   }),
 
-  execute: async ({ userId, question }) => {
+  execute: async ({ question }, { requestContext }) => {
+    const userId = requestContext?.get("userId");
+    if (!userId) {
+      throw new Error("User ID not found");
+    }
+
     const { embedding } = await embed({
       model: google.embedding("gemini-embedding-001"),
       value: question,
@@ -53,8 +58,7 @@ const retrieveDocuments = createTool({
 
     if (chunks.length === 0) {
       return {
-        context:
-          "",
+        context: "",
       };
     }
     const context = chunks
@@ -66,7 +70,7 @@ Filename: ${chunk.filename}
 Page: ${chunk.metadata?.page ?? "-"}
 Chunk: ${chunk.metadata?.chunkIndex ?? "-"}
 ${chunk.content}
-`
+`,
       )
       .join("\n\n========================================\n\n");
 

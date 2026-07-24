@@ -1,169 +1,123 @@
 <template>
   <div
     ref="container"
-    class="h-full overflow-y-auto">
-
+    class="h-full overflow-y-auto"
+  >
     <div
       v-if="messages.length === 0"
-      class="h-full flex flex-col items-center justify-center px-8">
-
+      class="flex h-full flex-col items-center justify-center px-8"
+    >
       <div
-        class="w-20 h-20 rounded-3xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-
+        class="flex h-20 w-20 items-center justify-center rounded-3xl border border-emerald-500/20 bg-emerald-500/10"
+      >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          class="w-10 h-10 text-emerald-400"
+          class="h-10 w-10 text-emerald-400"
           fill="none"
           viewBox="0 0 24 24"
-          stroke="currentColor">
-
+          stroke="currentColor"
+        >
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
             stroke-width="2"
-            d="M9 12h6m-6 4h6M7 4h8l4 4v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z"/>
-
+            d="M9 12h6m-6 4h6M7 4h8l4 4v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z"
+          />
         </svg>
-
       </div>
 
-      <h2
-        class="mt-8 text-3xl font-bold">
-
+      <h2 class="mt-8 text-3xl font-bold">
         Start chatting with your documents
-
       </h2>
 
-      <p
-        class="mt-3 max-w-lg text-center text-zinc-400 leading-7">
-
-        Upload PDFs, DOCX or TXT files from the sidebar and ask questions.
-        Your documents are embedded, stored in pgvector and searched using
-        semantic similarity.
-
+      <p class="mt-3 max-w-lg text-center leading-7 text-zinc-400">
+        Upload PDFs, DOCX or TXT files and ask questions.
       </p>
-
-      <div
-        class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-12 max-w-3xl">
-
-        <button
-          v-for="question in suggestions"
-          :key="question"
-          class="rounded-xl border border-zinc-800 bg-zinc-900 p-5 text-left hover:border-emerald-500 transition">
-
-          {{ question }}
-
-        </button>
-
-      </div>
-
     </div>
-
     <div
       v-else
-      class="max-w-5xl mx-auto px-8 py-8">
-
+      class="mx-auto max-w-5xl px-8 py-8"
+    >
       <div
         v-for="message in messages"
         :key="message.id"
-        class="mb-8">
-
+        class="mb-8"
+      >
         <div
           v-if="message.role === 'user'"
-          class="flex justify-end">
-
+          class="flex justify-end"
+        >
           <div
-            class="max-w-2xl rounded-2xl bg-emerald-500 text-black px-6 py-4">
-
-            {{ message.content }}
-
+            class="max-w-2xl rounded-2xl bg-emerald-500 px-6 py-4 text-black whitespace-pre-wrap"
+          >
+            {{
+              message.parts
+                ?.filter((part: any) => part.type === "text")
+                ?.map((part: any) => part.text)
+                ?.join("")
+            }}
           </div>
-
         </div>
-
         <div
           v-else
-          class="flex gap-4">
-
+          class="flex gap-4"
+        >
           <div
-            class="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center font-bold">
-
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-500 font-bold text-black"
+          >
             AI
-
           </div>
 
           <div class="flex-1">
-
             <div
-              class="rounded-2xl border border-zinc-800 bg-zinc-900 px-6 py-5">
-
-              <p
-                class="whitespace-pre-wrap leading-8 text-zinc-200">
-
-                {{ message.content }}
-
+              class="rounded-2xl border border-zinc-800 bg-zinc-900 px-6 py-5"
+            >
+              <p class="whitespace-pre-wrap leading-8 text-zinc-200">
+                {{
+                  message.parts
+                    ?.filter((part: any) => part.type === "text")
+                    ?.map((part: any) => part.text)
+                    ?.join("")
+                }}
               </p>
 
-            </div>
-
-            <div
-              v-if="message.sources?.length"
-              class="mt-4 flex flex-wrap gap-3">
-
               <div
-                v-for="source in message.sources"
-                :key="source.name"
-                class="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3">
-
-                <div
-                  class="text-sm font-medium">
-
-                  📄 {{ source.name }}
-
-                </div>
-
-                <div
-                  class="text-xs text-zinc-500 mt-1">
-
-                  Page {{ source.page }}
-
-                </div>
-
-              </div>
-
+                v-if="
+                  status === 'streaming' &&
+                  message.id === messages.at(-1)?.id
+                "
+                class="mt-2 inline-block h-5 w-2 animate-pulse rounded bg-emerald-400"
+              />
             </div>
-
           </div>
-
         </div>
-
       </div>
-
     </div>
-
   </div>
 </template>
 
 <script setup lang="ts">
+import type { UIMessage } from "ai"
 
-const container = ref()
+const props = defineProps<{
+  messages: UIMessage[]
+  status: string
+}>()
 
-const suggestions = [
+const container = ref<HTMLDivElement>()
 
-//   "Summarize my uploaded documents",
+watch(
+  () => props.messages,
+  async () => {
+    await nextTick()
 
-//   "Compare two PDFs",
-
-//   "Explain the important concepts",
-
-//   "Generate interview questions"
-
-]
-
-const messages = ref([
-
-  // Leave empty for now
-
-])
-
+    container.value?.scrollTo({
+      top: container.value.scrollHeight,
+      behavior: "smooth",
+    })
+  },
+  {
+    deep: true,
+  },
+)
 </script>

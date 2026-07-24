@@ -5,7 +5,24 @@ import { retrieveDocuments } from "../tools/retrieveDocument-tool";
 export const ragAgent = new Agent({
   id: "rag-agent",
   name: "RAG Assistant",
-  model: "google/gemini-2.5-flash",
+  model: [
+  {
+    model: "openrouter/openrouter/free",
+    maxRetries: 2,
+  },
+  {
+    model: "deepseek/deepseek-r1:free",
+    maxRetries: 2,
+  },
+  {
+    model: "google/gemma-3n-e4b-it:free",
+    maxRetries: 2,
+  },
+  {
+    model: "meta-llama/llama-3.3-70b-instruct:free",
+    maxRetries: 2,
+  },
+],
   instructions: `
 You are an intelligent AI assistant that helps users answer questions using their uploaded documents.
 Guidelines:
@@ -20,7 +37,17 @@ Guidelines:
 - Be accurate, concise, and helpful.
 `,
   tools: {
-    retrieveDocuments
+    retrieveDocuments,
   },
-  memory: new Memory(),
+  memory: new Memory({
+    options: {
+      // workingMemory:{
+      //   enabled:true
+      // },
+      // observationalMemory:{
+
+      // },
+      lastMessages: 5,
+    },
+  }),
 });

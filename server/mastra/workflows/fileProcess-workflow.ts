@@ -140,6 +140,7 @@ const embeddingStep = createStep({
           outputDimensionality: 768,
         },
       },
+      
     });
 
     return {
