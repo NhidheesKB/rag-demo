@@ -4,7 +4,7 @@ import { z } from "zod";
 import mammoth from "mammoth";
 import { MDocument } from "@mastra/rag";
 import { embedMany } from "ai";
-import pdf from "pdf-parse";
+import { getDocumentProxy } from "unpdf";
 import { google } from "@ai-sdk/google";
 import { Prisma } from "~~/prisma/generated/client";
 const fileSchema = z.object({
@@ -43,9 +43,16 @@ const embeddingSchema = z.object({
 async function extractText(file: GetBlobResult) {
   switch (file.blob.contentType) {
     case "application/pdf": {
-     const arrayBuffer = await new Response(file.stream).arrayBuffer();
+      const arrayBuffer = await new Response(file.stream).arrayBuffer();
+      const pdf = await getDocumentProxy(new Uint8Array(arrayBuffer));
+      let text = "";
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        text += content.items.map((item: any) => item.str).join(" ") + "\n";
+      }
 
-  const result = await pdf(Buffer.from(arrayBuffer));
+      return text;
     }
 
     case "text/plain": {
@@ -140,7 +147,6 @@ const embeddingStep = createStep({
           outputDimensionality: 768,
         },
       },
-      
     });
 
     return {
@@ -164,7 +170,8 @@ const storeVectorStep = createStep({
 
   execute: async ({ inputData }) => {
     const values = Prisma.join(
-      inputData.chunks.map(chunk => Prisma.sql`
+      inputData.chunks.map(
+        (chunk) => Prisma.sql`
       (
         ${inputData.file_id},
         1,
@@ -178,7 +185,8 @@ const storeVectorStep = createStep({
         NOW(),
         NOW()
       )
-    `)
+    `,
+      ),
     );
 
     await prisma.$executeRaw`
