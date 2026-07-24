@@ -86,6 +86,9 @@ importers:
       zod-from-json-schema:
         specifier: ^0.5.6
         version: 0.5.6
+      zod-from-json-schema-v3:
+        specifier: npm:zod-from-json-schema@0.0.5
+        version: zod-from-json-schema@0.0.5
     devDependencies:
       '@nuxthub/core':
         specifier: ^0.10.8

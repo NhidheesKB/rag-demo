@@ -39,7 +39,8 @@
     "vue": "^3.5.40",
     "vue-router": "^5.2.0",
     "zod": "^4.4.3",
-    "zod-from-json-schema": "^0.5.6"
+    "zod-from-json-schema": "^0.5.6",
+    "zod-from-json-schema-v3": "npm:zod-from-json-schema@0.0.5"
   },
   "devDependencies": {
     "@nuxthub/core": "^0.10.8",
