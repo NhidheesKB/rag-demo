@@ -9,6 +9,11 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare"
   },
+  "pnpm": {
+    "overrides": {
+      "@ai-sdk/provider-utils-v5": "npm:@ai-sdk/provider-utils@5.0.12"
+    }
+  },
   "dependencies": {
     "@ai-sdk/google": "^4.0.21",
     "@ai-sdk/groq": "^4.0.13",

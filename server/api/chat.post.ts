@@ -1,7 +1,7 @@
 import { RequestContext } from "@mastra/core/request-context";
 import { handleChatStream } from "@mastra/ai-sdk";
 import { createUIMessageStreamResponse } from "ai";
-import { mastra } from "../mastra";
+import { mastra } from "#server/mastra";
 
 export default defineEventHandler(async (event) => {
   const { user } = await getUserSession(event);

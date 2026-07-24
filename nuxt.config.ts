@@ -5,34 +5,38 @@ export default defineNuxtConfig({
 
   css: ["~/assets/css/main.css"],
 
-  modules: [
-    "nuxt-auth-utils",
-    "nuxt-csurf",
-    "@nuxthub/core",
-  ],
+  modules: ["nuxt-auth-utils", "nuxt-csurf", "@nuxthub/core"],
 
   vite: {
     plugins: [tailwindcss()],
-    ssr: {
-      noExternal: [
-        "@mastra/core",
-        "@mastra/ai-sdk",
-        "@mastra/rag",
-        "mastra",
-      ],
-    },
+    // ssr: {
+    //   noExternal: [
+    //     "@mastra/core",
+    //     "@mastra/ai-sdk",
+    //     "@mastra/rag",
+    //     "mastra",
+    //     "ai",
+    //     "@ai-sdk/provider",
+    //     "@ai-sdk/provider-utils",
+    //   ],
+    // },
   },
 
-  nitro: {
-    externals: {
-      inline: [
-        "@mastra/core",
-        "@mastra/ai-sdk",
-        "@mastra/rag",
-        "mastra",
-      ],
-    },
-  },
+  // nitro: {
+  //   externals: {
+  //     inline: [
+  //       "@mastra/core",
+  //       "@mastra/ai-sdk",
+  //       "@mastra/rag",
+  //       "mastra",
+  //       "ai",
+  //       "@ai-sdk/provider",
+  //       "@ai-sdk/provider-utils",
+  //       "@ai-sdk/google",
+  //       "@ai-sdk/groq",
+  //     ],
+  //   },
+  // },
 
   hub: {
     blob: {
