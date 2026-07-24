@@ -4,6 +4,7 @@ import { z } from "zod";
 import mammoth from "mammoth";
 import { MDocument } from "@mastra/rag";
 import { embedMany } from "ai";
+import pdf from "pdf-parse";
 import { google } from "@ai-sdk/google";
 import { Prisma } from "~~/prisma/generated/client";
 const fileSchema = z.object({
@@ -42,10 +43,9 @@ const embeddingSchema = z.object({
 async function extractText(file: GetBlobResult) {
   switch (file.blob.contentType) {
     case "application/pdf": {
-       const { PDFParse } = await import("pdf-parse");
-      const arrayBuffer = await new Response(file.stream).arrayBuffer();
-      const pdf = new PDFParse({ data: Buffer.from(arrayBuffer) });
-      return (await pdf.getText()).text;
+     const arrayBuffer = await new Response(file.stream).arrayBuffer();
+
+  const result = await pdf(Buffer.from(arrayBuffer));
     }
 
     case "text/plain": {
