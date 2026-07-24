@@ -1,33 +1,69 @@
 import tailwindcss from "@tailwindcss/vite";
+
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
+
   css: ["~/assets/css/main.css"],
-  hub: {
-    blob: {
-      driver: 'vercel-blob',
-      token: process.env.BLOB_READ_WRITE_TOKEN,
-      access:'private'
-    }
-  },
-  csurf: {
-    https: !!process.env.NODE_ENV || false,
-    cookie: {
-      path: '/',
-      httpOnly: true,
-      sameSite: 'strict'
-    },
-  },
-  devtools: { enabled: true, vscode: { enabled: true } },
-  modules: ["nuxt-auth-utils", "nuxt-csurf", "@nuxthub/core"],
+
+  modules: [
+    "nuxt-auth-utils",
+    "nuxt-csurf",
+    "@nuxthub/core",
+  ],
+
   vite: {
     plugins: [tailwindcss()],
+    ssr: {
+      noExternal: [
+        "@mastra/core",
+        "@mastra/ai-sdk",
+        "@mastra/rag",
+        "mastra",
+      ],
+    },
   },
+
+  nitro: {
+    externals: {
+      inline: [
+        "@mastra/core",
+        "@mastra/ai-sdk",
+        "@mastra/rag",
+        "mastra",
+      ],
+    },
+  },
+
+  hub: {
+    blob: {
+      driver: "vercel-blob",
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+      access: "private",
+    },
+  },
+
+  csurf: {
+    https: !!process.env.NODE_ENV,
+    cookie: {
+      path: "/",
+      httpOnly: true,
+      sameSite: "strict",
+    },
+  },
+
   routeRules: {
     "/api/upload/**": {
-      csurf: false
+      csurf: false,
     },
-    "/api/chat":{
-      csurf:false
-    }
-  }
+    "/api/chat": {
+      csurf: false,
+    },
+  },
+
+  devtools: {
+    enabled: true,
+    vscode: {
+      enabled: true,
+    },
+  },
 });
