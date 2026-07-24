@@ -7,15 +7,15 @@ export const ragAgent = new Agent({
   name: "RAG Assistant",
   model: [
     {
-      model: "openrouter/openrouter/free",
+      model: "google/gemini-2.5-flash",
       maxRetries: 2,
     },
     {
-      model: "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
+      model: "google/gemini-2.5-flash-lite",
       maxRetries: 2,
     },
     {
-      model: "openrouter/nvidia/nemotron-nano-9b-v2:free",
+      model: "openrouter/free",
       maxRetries: 2,
     },
     {
@@ -23,7 +23,7 @@ export const ragAgent = new Agent({
       maxRetries: 2,
     },
     {
-      model: "google/gemma-3n-e4b-it:free",
+      model: "openrouter/nvidia/nemotron-nano-9b-v2:free",
       maxRetries: 2,
     },
   ],
