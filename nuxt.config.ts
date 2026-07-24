@@ -44,7 +44,7 @@ export default defineNuxtConfig({
         "@mastra/pg",
 
         "ai",
-
+        "zod-from-json-schema-v3",
         "@ai-sdk/provider",
         "@ai-sdk/provider-utils",
         "@ai-sdk/provider-utils-v5",
