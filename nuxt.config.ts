@@ -2,6 +2,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
+
   css: ["~/assets/css/main.css"],
 
   modules: ["nuxt-auth-utils", "nuxt-csurf", "@nuxthub/core"],
@@ -9,48 +10,48 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
 
-    // ssr: {
-    //   noExternal: [
-    //     "mastra",
-    //     "@mastra/core",
-    //     "@mastra/ai-sdk",
-    //     "@mastra/rag",
-    //     "@mastra/memory",
-    //     "@mastra/pg",
-    //     "zod-from-json-schema-v3",
+    ssr: {
+      noExternal: [
+        "mastra",
+        "@mastra/core",
+        "@mastra/ai-sdk",
+        "@mastra/rag",
+        "@mastra/memory",
+        "@mastra/pg",
+        "zod-from-json-schema-v3",
 
-    //     "ai",
+        "ai",
 
-    //     "@ai-sdk/provider",
-    //     "@ai-sdk/provider-utils",
-    //     "@ai-sdk/provider-utils-v5",
-    //     "@ai-sdk/google",
-    //     "@ai-sdk/groq",
-    //   ],
-    // },
+        "@ai-sdk/provider",
+        "@ai-sdk/provider-utils",
+        "@ai-sdk/provider-utils-v5",
+        "@ai-sdk/google",
+        "@ai-sdk/groq",
+      ],
+    },
   },
 
-  // nitro: {
+  nitro: {
 
-  //   externals: {
-  //     inline: [
-  //       "mastra",
-  //       "@mastra/core",
-  //       "@mastra/ai-sdk",
-  //       "@mastra/rag",
-  //       "@mastra/memory",
-  //       "@mastra/pg",
+    externals: {
+      inline: [
+        "mastra",
+        "@mastra/core",
+        "@mastra/ai-sdk",
+        "@mastra/rag",
+        "@mastra/memory",
+        "@mastra/pg",
 
-  //       "ai",
-  //       "zod-from-json-schema-v3",
-  //       "@ai-sdk/provider",
-  //       "@ai-sdk/provider-utils",
-  //       "@ai-sdk/provider-utils-v5",
-  //       "@ai-sdk/google",
-  //       "@ai-sdk/groq",
-  //     ],
-  //   },
-  // },
+        "ai",
+        "zod-from-json-schema-v3",
+        "@ai-sdk/provider",
+        "@ai-sdk/provider-utils",
+        "@ai-sdk/provider-utils-v5",
+        "@ai-sdk/google",
+        "@ai-sdk/groq",
+      ],
+    },
+  },
 
   hub: {
     blob: {
