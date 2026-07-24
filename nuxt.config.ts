@@ -22,6 +22,8 @@ export default defineNuxtConfig({
         "zod-from-json-schema-v3",
         "zod-from-json-schema",
         "ai",
+        "zod",
+        "zod/v4",
 
         "@ai-sdk/provider",
         "@ai-sdk/provider-utils",
@@ -33,7 +35,6 @@ export default defineNuxtConfig({
   },
 
   nitro: {
-
     externals: {
       inline: [
         "mastra",
@@ -44,6 +45,8 @@ export default defineNuxtConfig({
         "@mastra/pg",
         "@mastra/schema-compat",
         "ai",
+        "zod",
+        "zod/v4",
         "zod-from-json-schema-v3",
         "zod-from-json-schema",
         "@ai-sdk/provider",
