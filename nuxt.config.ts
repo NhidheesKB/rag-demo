@@ -7,62 +7,64 @@ export default defineNuxtConfig({
 
   modules: ["nuxt-auth-utils", "nuxt-csurf", "@nuxthub/core"],
 
-  vite: {
-    plugins: [tailwindcss()],
+vite: {
+  plugins: [tailwindcss()],
 
-    ssr: {
-      noExternal: [
-        "mastra",
-        "@mastra/core",
-        "@mastra/ai-sdk",
-        "@mastra/rag",
-        "@mastra/memory",
-        "@mastra/pg",
-        "@mastra/schema-compat",
-        "zod-from-json-schema-v3",
-        "zod-from-json-schema",
-        "@napi-rs/canvas",
-        "pdf-parse",
-        "pdfjs-dist",
-        "ai",
-        "zod",
-        "zod/v4",
+  ssr: {
+    noExternal: [
+      "mastra",
+      "@mastra/core",
+      "@mastra/ai-sdk",
+      "@mastra/rag",
+      "@mastra/memory",
+      "@mastra/pg",
+      "@mastra/schema-compat",
 
-        "@ai-sdk/provider",
-        "@ai-sdk/provider-utils",
-        "@ai-sdk/provider-utils-v5",
-        "@ai-sdk/google",
-        "@ai-sdk/groq",
-      ],
-    },
+      "zod-from-json-schema-v3",
+      "zod-from-json-schema",
+
+      "ai",
+      "zod",
+      "zod/v4",
+
+      "@ai-sdk/provider",
+      "@ai-sdk/provider-utils",
+      "@ai-sdk/provider-utils-v5",
+      "@ai-sdk/google",
+      "@ai-sdk/groq"
+    ],
   },
+},
 
-  nitro: {
-    externals: {
-      inline: [
-        "mastra",
-        "@mastra/core",
-        "@mastra/ai-sdk",
-        "@mastra/rag",
-        "@mastra/memory",
-        "@mastra/pg",
-        "@mastra/schema-compat",
-        "@napi-rs/canvas",
-        "pdf-parse",
-        "pdfjs-dist",
-        "ai",
-        "zod",
-        "zod/v4",
-        "zod-from-json-schema-v3",
-        "zod-from-json-schema",
-        "@ai-sdk/provider",
-        "@ai-sdk/provider-utils",
-        "@ai-sdk/provider-utils-v5",
-        "@ai-sdk/google",
-        "@ai-sdk/groq",
-      ],
-    },
+nitro: {
+  externals: {
+    external: [
+      "@napi-rs/canvas"
+    ],
+    inline: [
+      "mastra",
+      "@mastra/core",
+      "@mastra/ai-sdk",
+      "@mastra/rag",
+      "@mastra/memory",
+      "@mastra/pg",
+      "@mastra/schema-compat",
+
+      "zod-from-json-schema-v3",
+      "zod-from-json-schema",
+
+      "ai",
+      "zod",
+      "zod/v4",
+
+      "@ai-sdk/provider",
+      "@ai-sdk/provider-utils",
+      "@ai-sdk/provider-utils-v5",
+      "@ai-sdk/google",
+      "@ai-sdk/groq"
+    ],
   },
+},
 
   hub: {
     blob: {

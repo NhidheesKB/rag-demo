@@ -22,18 +22,5 @@ export const mastra = new Mastra({
       max: 10,
     }),
   }),
-  // observability: new Observability({
-  //   configs: {
-  //     default: {
-  //       serviceName: 'mastra',
-  //       exporters: [
-  //         new MastraStorageExporter(), // Persists observability events to Mastra Storage
-  //         new MastraPlatformExporter(), // Sends observability events to Mastra Platform (if MASTRA_PLATFORM_ACCESS_TOKEN is set)
-  //       ],
-  //       spanOutputProcessors: [
-  //         new SensitiveDataFilter(), // Redacts sensitive data like passwords, tokens, keys
-  //       ],
-  //     },
-  //   },
-  // }),
+  
 });
