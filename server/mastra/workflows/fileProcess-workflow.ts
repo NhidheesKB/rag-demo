@@ -1,7 +1,6 @@
 import { createStep, createWorkflow } from "@mastra/core/workflows";
 import { get, GetBlobResult } from "@vercel/blob";
 import { z } from "zod";
-import { PDFParse } from "pdf-parse";
 import mammoth from "mammoth";
 import { MDocument } from "@mastra/rag";
 import { embedMany } from "ai";
@@ -43,6 +42,7 @@ const embeddingSchema = z.object({
 async function extractText(file: GetBlobResult) {
   switch (file.blob.contentType) {
     case "application/pdf": {
+       const { PDFParse } = await import("pdf-parse");
       const arrayBuffer = await new Response(file.stream).arrayBuffer();
       const pdf = new PDFParse({ data: Buffer.from(arrayBuffer) });
       return (await pdf.getText()).text;
