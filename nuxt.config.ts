@@ -18,6 +18,7 @@ export default defineNuxtConfig({
         "@mastra/rag",
         "@mastra/memory",
         "@mastra/pg",
+        "zod-from-json-schema-v3",
 
         "ai",
 
