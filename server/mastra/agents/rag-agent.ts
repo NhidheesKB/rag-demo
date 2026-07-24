@@ -6,23 +6,27 @@ export const ragAgent = new Agent({
   id: "rag-agent",
   name: "RAG Assistant",
   model: [
-  {
-    model: "openrouter/openrouter/free",
-    maxRetries: 2,
-  },
-  {
-    model: "deepseek/deepseek-r1:free",
-    maxRetries: 2,
-  },
-  {
-    model: "google/gemma-3n-e4b-it:free",
-    maxRetries: 2,
-  },
-  {
-    model: "meta-llama/llama-3.3-70b-instruct:free",
-    maxRetries: 2,
-  },
-],
+    {
+      model: "openrouter/openrouter/free",
+      maxRetries: 2,
+    },
+    {
+      model: "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
+      maxRetries: 2,
+    },
+    {
+      model: "openrouter/nvidia/nemotron-nano-9b-v2:free",
+      maxRetries: 2,
+    },
+    {
+      model: "openrouter/openai/gpt-oss-20b:free",
+      maxRetries: 2,
+    },
+    {
+      model: "google/gemma-3n-e4b-it:free",
+      maxRetries: 2,
+    },
+  ],
   instructions: `
 You are an intelligent AI assistant that helps users answer questions using their uploaded documents.
 Guidelines:
