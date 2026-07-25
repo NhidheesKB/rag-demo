@@ -12,26 +12,26 @@ vite: {
 
   ssr: {
     noExternal: [
-      "mastra",
-      "@mastra/core",
-      "@mastra/ai-sdk",
-      "@mastra/rag",
-      "@mastra/memory",
-      "@mastra/pg",
+      // "mastra",
+      // "@mastra/core",
+      // "@mastra/ai-sdk",
+      // "@mastra/rag",
+      // "@mastra/memory",
+      // "@mastra/pg",
       "@mastra/schema-compat",
 
       "zod-from-json-schema-v3",
       "zod-from-json-schema",
 
-      "ai",
+      // "ai",
       "zod",
       "zod/v4",
 
-      "@ai-sdk/provider",
+      // "@ai-sdk/provider",
       "@ai-sdk/provider-utils",
       "@ai-sdk/provider-utils-v5",
-      "@ai-sdk/google",
-      "@ai-sdk/groq"
+      // "@ai-sdk/google",
+      // "@ai-sdk/groq"
     ],
   },
 },
@@ -42,26 +42,26 @@ nitro: {
       "@napi-rs/canvas"
     ],
     inline: [
-      "mastra",
-      "@mastra/core",
-      "@mastra/ai-sdk",
-      "@mastra/rag",
-      "@mastra/memory",
-      "@mastra/pg",
+      // "mastra",
+      // "@mastra/core",
+      // "@mastra/ai-sdk",
+      // "@mastra/rag",
+      // "@mastra/memory",
+      // "@mastra/pg",
       "@mastra/schema-compat",
 
       "zod-from-json-schema-v3",
       "zod-from-json-schema",
 
-      "ai",
+      // "ai",
       "zod",
       "zod/v4",
 
-      "@ai-sdk/provider",
+      // "@ai-sdk/provider",
       "@ai-sdk/provider-utils",
       "@ai-sdk/provider-utils-v5",
-      "@ai-sdk/google",
-      "@ai-sdk/groq"
+      // "@ai-sdk/google",
+      // "@ai-sdk/groq"
     ],
   },
 },
