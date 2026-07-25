@@ -27,7 +27,7 @@ vite: {
       "zod",
       "zod/v4",
 
-      // "@ai-sdk/provider",
+      "@ai-sdk/provider",
       "@ai-sdk/provider-utils",
       "@ai-sdk/provider-utils-v5",
       // "@ai-sdk/google",
@@ -57,7 +57,7 @@ nitro: {
       "zod",
       "zod/v4",
 
-      // "@ai-sdk/provider",
+      "@ai-sdk/provider",
       "@ai-sdk/provider-utils",
       "@ai-sdk/provider-utils-v5",
       // "@ai-sdk/google",
