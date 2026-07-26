@@ -6,18 +6,18 @@ export const ragAgent = new Agent({
   id: "rag-agent",
   name: "RAG Assistant",
   model: [
-    {
-      model: "google/gemini-2.5-flash",
-      maxRetries: 2,
-    },
-    {
-      model: "google/gemini-2.5-flash-lite",
-      maxRetries: 2,
-    },
-    {
-      model: "openrouter/free",
-      maxRetries: 2,
-    },
+    // {
+    //   model: "google/gemini-2.5-flash",
+    //   maxRetries: 2,
+    // },
+    // {
+    //   model: "google/gemini-2.5-flash-lite",
+    //   maxRetries: 2,
+    // },
+    // {
+    //   model: "openrouter/free",
+    //   maxRetries: 2,
+    // },
     {
       model: "openrouter/openai/gpt-oss-20b:free",
       maxRetries: 2,
