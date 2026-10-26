@@ -2,6 +2,7 @@ import { createTool } from "@mastra/core/tools";
 import { google } from "@ai-sdk/google";
 import { embed } from "ai";
 import { z } from "zod";
+import { prisma } from "../../utils/db";
 
 type RetrievedChunk = {
   content: string;

@@ -6,7 +6,8 @@ import { MDocument } from "@mastra/rag";
 import { embedMany } from "ai";
 import { getDocumentProxy } from "unpdf";
 import { google } from "@ai-sdk/google";
-import { Prisma } from "~~/prisma/generated/client";
+import { Prisma } from "../../../prisma/generated/client";
+import { prisma } from "../../utils/db";
 const fileSchema = z.object({
   file_id: z.number(),
   filename: z.string(),

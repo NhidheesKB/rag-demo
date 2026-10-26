@@ -19,9 +19,12 @@ export default defineEventHandler(async (event) => {
   const stream = await handleChatStream({
     version: "v6",
     mastra,
-    agentId: "rag-agent",
+    agentId: "ragAgent",
     params,
-
+    onError: (err) => {
+      console.error("[Chat Stream Error]:", err);
+      return err instanceof Error ? err.message : String(err);
+    },
     messageMetadata: () => ({
       createdAt: new Date().toISOString(),
     }),

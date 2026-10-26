@@ -6,7 +6,7 @@ import { MastraCompositeStore } from "@mastra/core/storage";
 
 export const mastra = new Mastra({
   workflows: { fileProcess },
-  agents: { ragAgent },
+  agents: { ragAgent, "rag-agent": ragAgent },
   storage: new MastraCompositeStore({
     id: "composite-storage",
     default: new PostgresStore({
